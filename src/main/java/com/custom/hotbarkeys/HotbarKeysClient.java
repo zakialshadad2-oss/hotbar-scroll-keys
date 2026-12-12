@@ -5,45 +5,41 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.resources.Identifier;
 
 public class HotbarKeysClient implements ClientModInitializer {
+    private static KeyMapping prevKey;
+    private static KeyMapping rightKey;
 
     private static final KeyMapping.Category HOTBAR_CATEGORY = KeyMapping.Category.register(
-            ResourceLocation.fromNamespaceAndPath("hotbarkeys", "controls")
+            Identifier.fromNamespaceAndPath("hotbarkeys", "controls")
     );
-
-    private static KeyMapping scrollLeftKey;
-    private static KeyMapping scrollRightKey;
 
     @Override
     public void onInitializeClient() {
-        scrollLeftKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.hotbarkeys.scroll_left",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_BRACKET,
+        prevKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.hotbarkeys.previous",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_LBRACKET,
                 HOTBAR_CATEGORY
         ));
 
-        scrollRightKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.hotbarkeys.scroll_right",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_BRACKET,
+        rightKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.hotbarkeys.right",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RBRACKET,
                 HOTBAR_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) {
-                return;
-            }
+            if (client.player == null) return;
 
-            while (scrollLeftKey.consumeClick()) {
+            while (prevKey.consumeClick()) {
                 int current = client.player.getInventory().getSelectedSlot();
                 client.player.getInventory().setSelectedSlot((current + 8) % 9);
             }
 
-            while (scrollRightKey.consumeClick()) {
+            while (rightKey.consumeClick()) {
                 int current = client.player.getInventory().getSelectedSlot();
                 client.player.getInventory().setSelectedSlot((current + 1) % 9);
             }
