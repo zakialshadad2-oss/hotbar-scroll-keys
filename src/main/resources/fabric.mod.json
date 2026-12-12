@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "hotbarkeys",
+  "version": "${version}",
+  "name": "Hotbar Scroll Keys",
+  "description": "Adds keybinds to scroll hotbar left (previous) and right.",
+  "authors": ["Custom"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.custom.hotbarkeys.HotbarKeysClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
